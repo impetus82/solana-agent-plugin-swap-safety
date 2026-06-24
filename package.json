@@ -1,0 +1,49 @@
+{
+  "name": "solana-agent-plugin-swap-safety",
+  "version": "0.1.0",
+  "description": "A read-only Solana Agent Kit plugin that analyzes swap price impact and recommends a safe slippage / minimum-out to protect agents from thin-liquidity and sandwich-prone swaps.",
+  "type": "module",
+  "license": "MIT",
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --dts --clean --format cjs,esm --out-dir dist",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test test/*.test.ts"
+  },
+  "keywords": [
+    "solana",
+    "solana-agent-kit",
+    "jupiter",
+    "slippage",
+    "mev",
+    "sandwich",
+    "defi",
+    "ai-agent",
+    "plugin"
+  ],
+  "peerDependencies": {
+    "solana-agent-kit": "^2.0.0"
+  },
+  "dependencies": {
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "tsup": "^8.0.0",
+    "typescript": "^5.5.0"
+  }
+}
